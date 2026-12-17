@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lembur Desember</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f6c">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lembur Desember">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#eef4f8;color:#1b2a35}
+header{background:#0b4f6c;color:#fff;padding:18px 16px}header b{font-size:19px;display:block}header span{font-size:12px;opacity:.85}
+main{padding:16px;max-width:460px;margin:auto}.k{background:#fff;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+a.t,button{display:block;width:100%;box-sizing:border-box;text-align:center;padding:14px;font-size:16px;border:0;border-radius:6px;background:#0b4f6c;color:#fff;text-decoration:none;margin:8px 0}
+.dua{background:#6b7c88!important}ol{padding-left:20px;line-height:1.55}small{color:#5d6f7c}
+</style></head><body>
+<header><b>Lembur Desember</b><span>Absen lembur Natal 2026 &amp; Tahun Baru 2027 · Politeknik KP Sorong</span></header>
+<main>
+<div class="k"><button id="pasang" hidden>Pasang aplikasi di HP</button>
+<a class="t" id="buka" href="https://script.google.com/macros/s/AKfycbyQI___OKDyoMxKc8ouvw3NUui7dxnsJcc8u24tZ-6xNULVp92vV3i1Q4Tb_6NB_QDo2g/exec">Buka aplikasi absen</a></div>
+<div class="k"><b>Cara memasang</b>
+<ol id="cara"><li><b>Android (Chrome):</b> tekan tombol <i>Pasang aplikasi</i> di atas, atau menu titik tiga ⋮ → <i>Tambahkan ke layar utama / Instal aplikasi</i>.</li>
+<li><b>iPhone (Safari):</b> tombol Bagikan → <i>Tambah ke Layar Utama</i>.</li>
+<li>Buka ikon <b>Lembur Desember</b> di layar HP, pilih nama Anda sendiri (sekali saja, HP langsung terdaftar), lalu izinkan <b>lokasi</b> dan <b>kamera</b>.</li></ol>
+<small>GPS wajib menyala. Absen hanya sah sesuai jam titik jadwal (bisa 2 jam sebelum s.d. 2 jam sesudah), di dalam kampus (piket &amp; keuangan) atau di atas KM Airaha 02 di laut (jaga kapal). Satu HP hanya untuk satu pegawai.</small></div>
+</main>
+<script>
+const EXEC='https://script.google.com/macros/s/AKfycbyQI___OKDyoMxKc8ouvw3NUui7dxnsJcc8u24tZ-6xNULVp92vV3i1Q4Tb_6NB_QDo2g/exec';
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone||location.search.includes('app=1')) location.replace(EXEC);
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+let ev; addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;pasang.hidden=false;});
+pasang.onclick=async()=>{ if(!ev) return; ev.prompt(); await ev.userChoice; ev=null; pasang.hidden=true; };
+</script></body></html>
